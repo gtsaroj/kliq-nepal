@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GadgetPasal — Competitor Intelligence Report</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1f2937;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #e3b341;
+    --accent5: #bc8cff;
+    --text: #e6edf3;
+    --text2: #8b949e;
+    --red: #f85149;
+    --green: #3fb950;
+    --yellow: #e3b341;
+    --purple: #bc8cff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d1117 0%, #1a1f2e 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(88,166,255,0.05) 0%, transparent 60%);
+  }
+  .header .badge {
+    display: inline-block;
+    background: rgba(88,166,255,0.1);
+    border: 1px solid rgba(88,166,255,0.3);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, #58a6ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .header p { color: var(--text2); font-size: 15px; }
+  .header .meta {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .header .meta span {
+    color: var(--text2);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .header .meta strong { color: var(--text); }
+
+  /* NAV */
+  .nav {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav a {
+    color: var(--text2);
+    text-decoration: none;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav a:hover, .nav a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* CONTAINER */
+  .container { max-width: 1400px; margin: 0 auto; padding: 40px; }
+
+  /* SECTION */
+  .section { margin-bottom: 60px; }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .section-sub { color: var(--text2); font-size: 14px; margin-bottom: 24px; }
+
+  /* STAT CARDS */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .stat-card.blue::before { background: var(--accent); }
+  .stat-card.green::before { background: var(--green); }
+  .stat-card.red::before { background: var(--red); }
+  .stat-card.yellow::before { background: var(--yellow); }
+  .stat-card.purple::before { background: var(--purple); }
+  .stat-card .label { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .stat-card .value { font-size: 28px; font-weight: 800; color: var(--text); }
+  .stat-card .sub { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+  /* COMPETITOR TABLE */
+  .table-wrap {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 900px; }
+  thead th {
+    background: var(--bg3);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(88,166,255,0.03); }
+  tbody td { padding: 14px 16px; font-size: 14px; vertical-align: middle; }
+  .account-name { font-weight: 600; color: var(--text); display: block; }
+  .account-handle { font-size: 12px; color: var(--accent); }
+
+  /* BADGES */
+  .badge-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .badge-green { background: rgba(63,185,80,0.15); color: var(--green); }
+  .badge-red { background: rgba(248,81,73,0.15); color: var(--red); }
+  .badge-yellow { background: rgba(227,179,65,0.15); color: var(--yellow); }
+  .badge-blue { background: rgba(88,166,255,0.15); color: var(--accent); }
+  .badge-purple { background: rgba(188,140,255,0.15); color: var(--purple); }
+  .badge-gray { background: rgba(139,148,158,0.15); color: var(--text2); }
+
+  /* ENGAGEMENT BAR */
+  .er-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .er-track {
+    flex: 1;
+    height: 6px;
+    background: var(--bg3);
+    border-radius: 3px;
+    overflow: hidden;
+    min-width: 60px;
+  }
+  .er-fill { height: 100%; border-radius: 3px; }
+  .er-label { font-size: 12px; font-weight: 700; min-width: 42px; text-align: right; }
+
+  /* WEAKNESS CARDS */
+  .weakness-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .weakness-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+  }
+  .weakness-card .wc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .weakness-card .wc-name { font-weight: 700; font-size: 15px; }
+  .weakness-card .wc-type { font-size: 11px; color: var(--text2); }
+  .weakness-list { list-style: none; }
+  .weakness-list li {
+    font-size: 13px;
+    color: var(--text2);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(48,54,61,0.5);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .weakness-list li:last-child { border-bottom: none; }
+  .weakness-list li::before {
+    content: '→';
+    color: var(--red);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .opportunity-list li::before { color: var(--green) !important; content: '✓' !important; }
+
+  /* STRATEGY GRID */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .strategy-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .strategy-card .sc-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(88,166,255,0.1);
+    border: 1px solid rgba(88,166,255,0.2);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .strategy-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .strategy-card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* PRODUCT GRID */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .product-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .product-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(88,166,255,0.3);
+  }
+  .product-card .rank {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .rank-gold { background: rgba(227,179,65,0.2); color: var(--yellow); border: 1px solid rgba(227,179,65,0.3); }
+  .rank-silver { background: rgba(139,148,158,0.2); color: #aaa; border: 1px solid rgba(139,148,158,0.3); }
+  .rank-normal { background: rgba(88,166,255,0.1); color: var(--accent); border: 1px solid rgba(88,166,255,0.2); }
+  .product-card .emoji { font-size: 28px; margin-bottom: 10px; display: block; }
+  .product-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .product-card .price {
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .product-card .reason { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .product-card .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .tag-hot { background: rgba(248,81,73,0.15); color: var(--red); }
+  .tag-winter { background: rgba(88,166,255,0.15); color: var(--accent); }
+  .tag-gift { background: rgba(188,140,255,0.15); color: var(--purple); }
+  .tag-budget { background: rgba(63,185,80,0.15); color: var(--green); }
+
+  /* INSIGHT BOX */
+  .insight-box {
+    background: rgba(88,166,255,0.05);
+    border: 1px solid rgba(88,166,255,0.2);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .insight-box .ib-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .insight-box .ib-text { font-size: 14px; color: var(--text2); line-height: 1.6; }
+  .insight-box .ib-text strong { color: var(--accent); }
+
+  .insight-box.warning {
+    background: rgba(227,179,65,0.05);
+    border-color: rgba(227,179,65,0.2);
+  }
+  .insight-box.warning .ib-text strong { color: var(--yellow); }
+
+  .insight-box.success {
+    background: rgba(63,185,80,0.05);
+    border-color: rgba(63,185,80,0.2);
+  }
+  .insight-box.success .ib-text strong { color: var(--green); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+    text-align: center;
+    color: var(--text2);
+    font-size: 13px;
+  }
+
+  /* SCROLL TO TOP */
+  .back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--accent);
+    color: #000;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(88,166,255,0.3);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .container { padding: 20px; }
+    .header { padding: 24px 20px; }
+    .header h1 { font-size: 24px; }
+    .nav { padding: 0 20px; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="badge">Confidential · Internal Report</div>
+  <h1>GadgetPasal — Competitor Intelligence</h1>
+  <p>Full social analytics, weakness analysis, competitive strategy & Winter 2026 product launch plan</p>
+  <div class="meta">
+    <span>📅 <strong>December 8, 2026</strong></span>
+    <span>📊 <strong>10 Competitors Analyzed</strong></span>
+    <span>📱 <strong>TikTok + Instagram + Facebook</strong></span>
+    <span>🇳🇵 <strong>Kathmandu, Nepal</strong></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <a href="#overview" class="active">Overview</a>
+  <a href="#analytics">Analytics</a>
+  <a href="#weaknesses">Weaknesses</a>
+  <a href="#strategy">Our Strategy</a>
+  <a href="#products">Winter Products</a>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 1: OVERVIEW -->
+  <div id="overview" class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(88,166,255,0.1)">📊</div>
+      Market Overview
+    </div>
+    <div class="section-sub">Total social media landscape across all researched competitors</div>
+
+    <div class="stat-grid">
+      <div class="stat-card blue">
+        <div class="label">Total Competitors</div>
+        <div class="value">10</div>
+        <div class="sub">Sellers + Media accounts</div>
+      </div>
+      <div class="stat-card green">
+        <div class="label">Largest TikTok</div>
+        <div class="value">739K</div>
+        <div class="sub">@gadgetsinnepal (declining)</div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="label">Fastest Growing</div>
+        <div class="value">+31/day</div>
+        <div class="sub">@gbnstoreofficial (10 months old)</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="label">Best Engagement</div>
+        <div class="value">40.63%</div>
+        <div class="sub">@zupiter.np Instagram</div>
+      </div>
+      <div class="stat-card red">
+        <div class="label">Largest Facebook</div>
+        <div class="value">431K</div>
+        <div class="sub">@gadgetbytenepal (growing)</div>
+      </div>
+    </div>
+
+    <div class="insight-box success">
+      <div class="ib-icon">💡</div>
+      <div class="ib-text"><strong>Key Market Finding:</strong> Nepal's gadget market has a 739K+ TikTok audience but the top accounts are ALL declining. No single seller dominates across all 3 platforms. The gap is wide open for a focused, Nepali-language, multi-platform brand like GadgetPasal to claim market leadership within 12–18 months.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: FULL ANALYTICS TABLE -->
+  <div id="analytics" class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(188,140,255,0.1)">📈</div>
+      Full Social Analytics — All Competitors
+    </div>
+    <div class="section-sub">Source: Social Blade · Pulled December 8, 2026 · Excludes physical store & website data</div>
+
+    <div class="table-wrap" style="margin-bottom:24px">
+      <table>
+        <thead>
+          <tr>
+            <th>Account</th>
+            <th>Type</th>
+            <th>TikTok Followers</th>
+            <th>TikTok Growth</th>
+            <th>TikTok Likes</th>
+            <th>TikTok Grade</th>
+            <th>Trend</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="account-name">Gadgets In Nepal</span><span class="account-handle">@gadgetsinnepal</span></td>
+            <td><span class="badge-pill badge-gray">Media</span></td>
+            <td><strong>739,100</strong></td>
+            <td style="color:var(--red)">-73/day</td>
+            <td>13,600,000</td>
+            <td><span class="badge-pill badge-yellow">B</span></td>
+            <td><span class="badge-pill badge-red">Declining</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">Gadgets360np</span><span class="account-handle">@gadgets360np</span></td>
+            <td><span class="badge-pill badge-blue">Seller</span></td>
+            <td><strong>393,000</strong></td>
+            <td style="color:var(--red)">-57/week</td>
+            <td>14,400,000</td>
+            <td><span class="badge-pill badge-green">B+</span></td>
+            <td><span class="badge-pill badge-yellow">Slowing</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">GadgetByte Nepal</span><span class="account-handle">@gadgetbytenp</span></td>
+            <td><span class="badge-pill badge-gray">Media</span></td>
+            <td><strong>198,200</strong></td>
+            <td style="color:var(--text2)">No data</td>
+            <td>—</td>
+            <td><span class="badge-pill badge-gray">—</span></td>
+            <td><span class="badge-pill badge-gray">Media only</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">Mega Shop Nepal</span><span class="account-handle">@megashopnepal</span></td>
+            <td><span class="badge-pill badge-blue">Seller</span></td>
+            <td><strong>47,000</strong></td>
+            <td style="color:var(--yellow)">0/week</td>
+            <td>889,300</td>
+            <td><span class="badge-pill badge-green">B+</span></td>
+            <td><span class="badge-pill badge-yellow">Stalled</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">gizmo.nepal</span><span class="account-handle">@gizmo.nepal</span></td>
+            <td><span class="badge-pill badge-blue">Seller</span></td>
+            <td><strong>64,100</strong></td>
+            <td style="color:var(--text2)">No data</td>
+            <td>736,200</td>
+            <td><span class="badge-pill badge-gray">TBD</span></td>
+            <td><span class="badge-pill badge-gray">Unknown</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">Zupiter Nepal</span><span class="account-handle">@zupiter.np</span></td>
+            <td><span class="badge-pill badge-purple">Niche</span></td>
+            <td><strong>18,300</strong></td>
+            <td style="color:var(--green)">+27/day</td>
+            <td>1,200,000</td>
+            <td><span class="badge-pill badge-green">B+</span></td>
+            <td><span class="badge-pill badge-green">Growing</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">Combomandu</span><span class="account-handle">@combomandu.official</span></td>
+            <td><span class="badge-pill badge-blue">Seller</span></td>
+            <td><strong>14,200</strong></td>
+            <td style="color:var(--text2)">No data</td>
+            <td>380,800</td>
+            <td><span class="badge-pill badge-gray">TBD</span></td>
+            <td><span class="badge-pill badge-red">Declining</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">GAG Nepal</span><span class="account-handle">@gagnepal</span></td>
+            <td><span class="badge-pill badge-blue">Seller</span></td>
+            <td><strong>4,652</strong></td>
+            <td style="color:var(--text2)">No data</td>
+            <td>98,700</td>
+            <td><span class="badge-pill badge-gray">TBD</span></td>
+            <td><span class="badge-pill badge-gray">Flat</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">GBN Store</span><span class="account-handle">@gbnstoreofficial</span></td>
+            <td><span class="badge-pill badge-blue">Seller</span></td>
+            <td><strong>3,631</strong></td>
+            <td style="color:var(--green)"><strong>+31/day</strong></td>
+            <td>110,900</td>
+            <td><span class="badge-pill badge-green">B+</span></td>
+            <td><span class="badge-pill badge-green">Rocket 🚀</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Instagram Table -->
+    <div class="section-title" style="font-size:17px;margin-bottom:16px">
+      Instagram Engagement Rankings
+    </div>
+    <div class="table-wrap" style="margin-bottom:24px">
+      <table>
+        <thead>
+          <tr>
+            <th>Account</th>
+            <th>Followers</th>
+            <th>Posts</th>
+            <th>Engagement Rate</th>
+            <th>Avg Likes</th>
+            <th>Daily Growth</th>
+            <th>Health</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="account-name">Zupiter Nepal</span><span class="account-handle">@zupiter.np</span></td>
+            <td>14,477</td>
+            <td>1,595</td>
+            <td>
+              <div class="er-bar">
+                <div class="er-track"><div class="er-fill" style="width:100%;background:var(--green)"></div></div>
+                <span class="er-label" style="color:var(--green)">40.63%</span>
+              </div>
+            </td>
+            <td>5,839</td>
+            <td style="color:var(--green)">+8/day</td>
+            <td><span class="badge-pill badge-green">Exceptional</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">GBN Store</span><span class="account-handle">@gbnstorenepal</span></td>
+            <td>875</td>
+            <td>137</td>
+            <td>
+              <div class="er-bar">
+                <div class="er-track"><div class="er-fill" style="width:24%;background:var(--green)"></div></div>
+                <span class="er-label" style="color:var(--green)">9.67%</span>
+              </div>
+            </td>
+            <td>82</td>
+            <td style="color:var(--green)">+7/day</td>
+            <td><span class="badge-pill badge-green">Exceptional</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">GadgetByte Nepal</span><span class="account-handle">@gadgetbyte</span></td>
+            <td>120,255</td>
+            <td>1,231</td>
+            <td>
+              <div class="er-bar">
+                <div class="er-track"><div class="er-fill" style="width:2.5%;background:var(--accent)"></div></div>
+                <span class="er-label" style="color:var(--accent)">1.02%</span>
+              </div>
+            </td>
+            <td>1,208</td>
+            <td style="color:var(--red)">-23/day</td>
+            <td><span class="badge-pill badge-blue">Healthy</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">Mega Shop Nepal</span><span class="account-handle">@megashopnepal</span></td>
+            <td>1,149</td>
+            <td>488</td>
+            <td>
+              <div class="er-bar">
+                <div class="er-track"><div class="er-fill" style="width:1.5%;background:var(--yellow)"></div></div>
+                <span class="er-label" style="color:var(--yellow)">0.60%</span>
+              </div>
+            </td>
+            <td>6</td>
+            <td style="color:var(--text2)">0/day</td>
+            <td><span class="badge-pill badge-yellow">Weak</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">Gadgets360np</span><span class="account-handle">@gadgets360.np</span></td>
+            <td>106,395</td>
+            <td>2,283</td>
+            <td>
+              <div class="er-bar">
+                <div class="er-track"><div class="er-fill" style="width:0.8%;background:var(--red)"></div></div>
+                <span class="er-label" style="color:var(--red)">0.31%</span>
+              </div>
+            </td>
+            <td>332</td>
+            <td style="color:var(--text2)">No data</td>
+            <td><span class="badge-pill badge-red">Very Weak</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">GAG Nepal</span><span class="account-handle">@gag.nepal</span></td>
+            <td>16,112</td>
+            <td>1,800</td>
+            <td>
+              <div class="er-bar">
+                <div class="er-track"><div class="er-fill" style="width:0.4%;background:var(--red)"></div></div>
+                <span class="er-label" style="color:var(--red)">0.15%</span>
+              </div>
+            </td>
+            <td>23</td>
+            <td style="color:var(--green)">+3/day</td>
+            <td><span class="badge-pill badge-red">Very Weak</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">Gadgets In Nepal</span><span class="account-handle">@gadgetsinnepal</span></td>
+            <td>7,836</td>
+            <td>1,851</td>
+            <td>
+              <div class="er-bar">
+                <div class="er-track"><div class="er-fill" style="width:0.5%;background:var(--red)"></div></div>
+                <span class="er-label" style="color:var(--red)">0.21%</span>
+              </div>
+            </td>
+            <td>16</td>
+            <td style="color:var(--red)">-2/day</td>
+            <td><span class="badge-pill badge-red">Dying</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">Combomandu</span><span class="account-handle">@combomandu_sunglass</span></td>
+            <td>2,246</td>
+            <td>200</td>
+            <td>
+              <div class="er-bar">
+                <div class="er-track"><div class="er-fill" style="width:0.35%;background:var(--red)"></div></div>
+                <span class="er-label" style="color:var(--red)">0.14%</span>
+              </div>
+            </td>
+            <td>3</td>
+            <td style="color:var(--red)">-1/day</td>
+            <td><span class="badge-pill badge-red">Dead</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Facebook Table -->
+    <div class="section-title" style="font-size:17px;margin-bottom:16px">Facebook Rankings</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Account</th>
+            <th>Page Likes</th>
+            <th>Talking About</th>
+            <th>Engagement Ratio</th>
+            <th>Daily Growth</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="account-name">GadgetByte Nepal</span><span class="account-handle">@gadgetbytenepal</span></td>
+            <td><strong>431,707</strong></td>
+            <td>15,259</td>
+            <td style="color:var(--green)">3.5% ✓</td>
+            <td style="color:var(--green)">+63/day</td>
+            <td><span class="badge-pill badge-green">Active</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">Gadgets360np</span><span class="account-handle">@Gadgets360.np</span></td>
+            <td><strong>334,760</strong></td>
+            <td>725</td>
+            <td style="color:var(--yellow)">0.2%</td>
+            <td style="color:var(--text2)">No data</td>
+            <td><span class="badge-pill badge-yellow">Moderate</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">Gadgets In Nepal</span><span class="account-handle">@GadgetsInNepal</span></td>
+            <td><strong>112,064</strong></td>
+            <td>6</td>
+            <td style="color:var(--red)">0.005%</td>
+            <td style="color:var(--red)">-20/day</td>
+            <td><span class="badge-pill badge-red">Abandoned</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">GBN Store</span><span class="account-handle">@GBNStores</span></td>
+            <td>2,025</td>
+            <td><strong>957</strong></td>
+            <td style="color:var(--green)"><strong>47.2% ✓✓</strong></td>
+            <td style="color:var(--text2)">No data</td>
+            <td><span class="badge-pill badge-green">Hyper Active</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">Mega Shop Nepal</span><span class="account-handle">@megashopnepal</span></td>
+            <td>2,704</td>
+            <td>15</td>
+            <td style="color:var(--red)">0.5%</td>
+            <td style="color:var(--text2)">No data</td>
+            <td><span class="badge-pill badge-red">Dead</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">GAG Nepal</span><span class="account-handle">@gagnepalofficial</span></td>
+            <td>3,340</td>
+            <td>92</td>
+            <td style="color:var(--yellow)">2.7%</td>
+            <td style="color:var(--text2)">No data</td>
+            <td><span class="badge-pill badge-yellow">Low</span></td>
+          </tr>
+          <tr>
+            <td><span class="account-name">Combomandu</span><span class="account-handle">@combomanduofficial</span></td>
+            <td>2,449</td>
+            <td>6</td>
+            <td style="color:var(--red)">0.2%</td>
+            <td style="color:var(--text2)">No data</td>
+            <td><span class="badge-pill badge-red">Dead</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 3: WEAKNESSES -->
+  <div id="weaknesses" class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(248,81,73,0.1)">🎯</div>
+      Competitor Weaknesses & GadgetPasal Opportunities
+    </div>
+    <div class="section-sub">What each competitor is doing wrong — and how GadgetPasal exploits it</div>
+
+    <div class="weakness-grid">
+
+      <div class="weakness-card">
+        <div class="wc-header">
+          <div>
+            <div class="wc-name">@gadgetsinnepal</div>
+            <div class="wc-type">739K TikTok · Media Account</div>
+          </div>
+          <span class="badge-pill badge-red">High Value Target</span>
+        </div>
+        <ul class="weakness-list">
+          <li>Posting in English — loses Nepali audience connection</li>
+          <li>TikTok declining -73/day — audience actively leaving</li>
+          <li>Facebook completely abandoned since August 2026</li>
+          <li>Instagram dying: 1,851 posts for only 7,836 followers</li>
+          <li>No selling — pure media, no product revenue</li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase;margin-bottom:6px">GadgetPasal Opportunity</div>
+          <ul class="weakness-list opportunity-list">
+            <li>Post in Nepali to absorb their 739K disengaged audience</li>
+            <li>Be active on Facebook where they abandoned 112K followers</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="weakness-card">
+        <div class="wc-header">
+          <div>
+            <div class="wc-name">@gadgets360np</div>
+            <div class="wc-type">393K TikTok · Seller · Mid Baneshwor</div>
+          </div>
+          <span class="badge-pill badge-yellow">Main Competitor</span>
+        </div>
+        <ul class="weakness-list">
+          <li>TikTok followers declining -57/week despite 14.4M likes</li>
+          <li>Instagram 0.31% engagement — 2,283 posts barely noticed</li>
+          <li>Physical store = high overhead costs, less price flexibility</li>
+          <li>Premium focus — leaves budget segment wide open</li>
+          <li>Facebook (334K) has only 725 "talking about" — passive audience</li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase;margin-bottom:6px">GadgetPasal Opportunity</div>
+          <ul class="weakness-list opportunity-list">
+            <li>Undercut on price — no store rent overhead</li>
+            <li>Target budget accessories (NPR 500–2,000 range they ignore)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="weakness-card">
+        <div class="wc-header">
+          <div>
+            <div class="wc-name">@megashopnepal</div>
+            <div class="wc-type">47K TikTok · Seller</div>
+          </div>
+          <span class="badge-pill badge-yellow">Warning Story</span>
+        </div>
+        <ul class="weakness-list">
+          <li>Posted 1,273 videos to get 47K followers — now completely stalled</li>
+          <li>Zero follower growth despite posting constantly</li>
+          <li>Instagram classified as "Fitness" — severe niche confusion</li>
+          <li>Facebook dead: 2,704 likes, only 15 "talking about"</li>
+          <li>Quantity-first strategy burned out their audience</li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase;margin-bottom:6px">GadgetPasal Opportunity</div>
+          <ul class="weakness-list opportunity-list">
+            <li>Quality over quantity — 3 great videos/week beats 10 average ones</li>
+            <li>Stay niche: gadgets + accessories only, never blur the brand</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="weakness-card">
+        <div class="wc-header">
+          <div>
+            <div class="wc-name">@gbnstoreofficial</div>
+            <div class="wc-type">3.6K TikTok · Seller · Growing Fast</div>
+          </div>
+          <span class="badge-pill badge-green">Learn From Them</span>
+        </div>
+        <ul class="weakness-list">
+          <li>Very small reach still (~6,500 total) — early stage</li>
+          <li>No Facebook presence beyond 2K likes</li>
+          <li>English-only content on Instagram (limits reach)</li>
+          <li>Not yet on Daraz as a major seller</li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase;margin-bottom:6px">GadgetPasal Opportunity</div>
+          <ul class="weakness-list opportunity-list">
+            <li>Start now — same position but add Nepali language advantage</li>
+            <li>Add Facebook + Daraz from day 1, which they haven't done well</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="weakness-card">
+        <div class="wc-header">
+          <div>
+            <div class="wc-name">@gagnepal</div>
+            <div class="wc-type">4.6K TikTok · Premium Store · Kupondole</div>
+          </div>
+          <span class="badge-pill badge-gray">Not a Threat</span>
+        </div>
+        <ul class="weakness-list">
+          <li>5 years online (2021) with only 4,652 TikTok followers — no TikTok strategy</li>
+          <li>Instagram 0.15% engagement — worst of premium stores</li>
+          <li>Facebook only 3,340 likes for an authorized Apple reseller</li>
+          <li>Premium pricing (Apple/DJI/Dyson) = no budget buyer appeal</li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase;margin-bottom:6px">GadgetPasal Opportunity</div>
+          <ul class="weakness-list opportunity-list">
+            <li>Own the budget accessories segment they completely ignore</li>
+            <li>No social competition from them whatsoever</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="weakness-card">
+        <div class="wc-header">
+          <div>
+            <div class="wc-name">@combomandu.official</div>
+            <div class="wc-type">14.2K TikTok · Accessories · New Baneshwor</div>
+          </div>
+          <span class="badge-pill badge-gray">Low Threat</span>
+        </div>
+        <ul class="weakness-list">
+          <li>Brand fragmented: 3 different Instagram accounts (@combomandu_sunglass, @combomandu3.0, @combomandu.official)</li>
+          <li>Algorithm confused — Instagram classified as "Beauty & Makeup"</li>
+          <li>0.14% engagement — worst Instagram ER of all sellers</li>
+          <li>Facebook only 2,449 likes, 6 "talking about" — dead community</li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase;margin-bottom:6px">GadgetPasal Opportunity</div>
+          <ul class="weakness-list opportunity-list">
+            <li>One brand, one handle everywhere — never fragment</li>
+            <li>Their confused audience is easy to capture with clear positioning</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 4: STRATEGY -->
+  <div id="strategy" class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(63,185,80,0.1)">🚀</div>
+      How GadgetPasal Wins — Competitive Strategy
+    </div>
+    <div class="section-sub">Based on all competitor data — what they all do wrong, what GadgetPasal does right</div>
+
+    <div class="insight-box warning">
+      <div class="ib-icon">⚠️</div>
+      <div class="ib-text"><strong>The Pattern That Kills Every Competitor:</strong> Post in English → low engagement → algorithm stops showing content → follower decline. @gadgetsinnepal (739K), @gadgets360np (393K), @megashopnepal (47K) are ALL declining for the same reason. GadgetByte Nepal posts in Nepali and has 1.02% ER vs everyone else at 0.14–0.31%.</div>
+    </div>
+
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="sc-num">1</div>
+        <h3>Post Everything in Nepali</h3>
+        <p>Every caption, every voiceover, every comment reply — in Nepali. Data proves: Nepali content = 3–7x higher engagement than English. This single change puts GadgetPasal ahead of 7 of 10 competitors.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="sc-num">2</div>
+        <h3>Quality Over Quantity</h3>
+        <p>@megashopnepal posted 1,273 videos and stalled. @gbnstoreofficial posted 37 videos and has B+ grade with +31 followers/day. Post 3–4 high-quality videos per week. Never post just to post.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="sc-num">3</div>
+        <h3>Be Active on Facebook</h3>
+        <p>Facebook is Nepal's #1 buying platform. @gadgetbytenepal has 431K Facebook likes. @gadgetsinnepal abandoned 112K Facebook followers. Daily Facebook posts = untapped buyers that every competitor ignores.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="sc-num">4</div>
+        <h3>Run Giveaways Like Zupiter</h3>
+        <p>@zupiter.np runs giveaways and hit 40.63% Instagram engagement. One giveaway (NPR 2,000–5,000 product) can earn 10x more in new followers and orders. Do one giveaway per month minimum.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="sc-num">5</div>
+        <h3>One Brand, All Platforms</h3>
+        <p>@combomandu splits across 3+ accounts — Instagram classified them as "Beauty & Makeup." GadgetPasal uses @gadgetpasal everywhere: TikTok, Instagram, Facebook, Daraz. Same name. Same logo. Every time.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="sc-num">6</div>
+        <h3>Target Budget Segment</h3>
+        <p>@gadgets360np and @gagnepal focus on premium. The NPR 300–2,000 accessories market (cases, cables, earbuds, power banks) is what every Nepali student and working professional buys. Own this space.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="sc-num">7</div>
+        <h3>List on Daraz + Hamrobazar Day 1</h3>
+        <p>No competitor is fully dominating Daraz with strong social proof. List products on Daraz, build reviews fast. Use Daraz's existing traffic to generate your first 50 orders before your social following grows.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="sc-num">8</div>
+        <h3>Collaborate With GadgetByte Nepal</h3>
+        <p>@gadgetbytenp has 198K TikTok + 431K Facebook — but posts media, not products. A paid collaboration (NPR 5,000–15,000 per post) puts GadgetPasal in front of their 600K+ combined audience instantly.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="sc-num">9</div>
+        <h3>WhatsApp Business From Day 1</h3>
+        <p>Every Nepal buyer will DM "bhai, WhatsApp pathaunu." Set up WhatsApp Business with catalog, quick replies, and broadcast list. This converts browsers into buyers faster than any other channel.</p>
+      </div>
+    </div>
+
+    <!-- Growth Targets -->
+    <div style="margin-top:32px">
+      <div class="section-title" style="font-size:17px;margin-bottom:16px">Realistic Growth Targets</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Milestone</th>
+              <th>TikTok</th>
+              <th>Instagram</th>
+              <th>Facebook</th>
+              <th>Orders</th>
+              <th>Timeline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge-pill badge-blue">Launch</span></td>
+              <td>0 → 500</td>
+              <td>0 → 200</td>
+              <td>0 → 500</td>
+              <td>First 20 orders</td>
+              <td>Month 1</td>
+            </tr>
+            <tr>
+              <td><span class="badge-pill badge-yellow">Early</span></td>
+              <td>500 → 5,000</td>
+              <td>200 → 1,000</td>
+              <td>500 → 2,000</td>
+              <td>50+ orders</td>
+              <td>Month 3</td>
+            </tr>
+            <tr>
+              <td><span class="badge-pill badge-green">Momentum</span></td>
+              <td>5K → 20,000</td>
+              <td>1K → 5,000</td>
+              <td>2K → 8,000</td>
+              <td>100+ orders/month</td>
+              <td>Month 6</td>
+            </tr>
+            <tr>
+              <td><span class="badge-pill badge-purple">Established</span></td>
+              <td>20K → 65,000</td>
+              <td>5K → 15,000</td>
+              <td>8K → 25,000</td>
+              <td>200+ orders/month</td>
+              <td>Month 12</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: WINTER PRODUCTS -->
+  <div id="products" class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(88,166,255,0.1)">❄️</div>
+      Top 20 Winter Launch Products — Nepal 2026
+    </div>
+    <div class="section-sub">December–February · Budget NPR 300–5,000 · High demand, good margin</div>
+
+    <div class="insight-box">
+      <div class="ib-icon">🇳🇵</div>
+      <div class="ib-text"><strong>Nepal Winter Context:</strong> Kathmandu drops to 2–5°C at night in Dec–Feb. Load shedding is reduced but power costs are high. Dashain gifts are done — now Tihar, New Year, and Valentine's buying season begins. Indoor activities increase. Mobile usage goes up. People stay home more → more online shopping.</div>
+    </div>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <span class="rank rank-gold">1</span>
+        <span class="emoji">🔥</span>
+        <h3>USB Hand Warmer + Power Bank</h3>
+        <div class="price">NPR 800 – 1,500</div>
+        <div class="reason">Dual use — warms hands AND charges phone. Perfect Nepal winter gift. Trending in every market Dec–Feb.</div>
+        <div class="tags">
+          <span class="tag tag-hot">HOT</span>
+          <span class="tag tag-winter">Winter</span>
+          <span class="tag tag-gift">Gift</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-gold">2</span>
+        <span class="emoji">🎧</span>
+        <h3>TWS Earbuds (Budget — Oraimo/boAt)</h3>
+        <div class="price">NPR 1,000 – 3,500</div>
+        <div class="reason">People stay indoors more in winter. Earbuds are the #1 gifted tech item in Nepal. OnePlus Nord Buds 4, Soundcore R50i NC very popular.</div>
+        <div class="tags">
+          <span class="tag tag-hot">HOT</span>
+          <span class="tag tag-budget">Budget</span>
+          <span class="tag tag-gift">Gift</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-gold">3</span>
+        <span class="emoji">🔋</span>
+        <h3>High-Capacity Power Bank 20,000mAh</h3>
+        <div class="price">NPR 1,500 – 3,000</div>
+        <div class="reason">Cold weather drains batteries faster. Nepal winters = more indoor use = need reliable backup power. Bavin & Oraimo brands sell best.</div>
+        <div class="tags">
+          <span class="tag tag-hot">HOT</span>
+          <span class="tag tag-winter">Winter</span>
+          <span class="tag tag-budget">Budget</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-silver">4</span>
+        <span class="emoji">⌚</span>
+        <h3>Budget Smartwatch (Amazfit/Haylou)</h3>
+        <div class="price">NPR 2,000 – 5,000</div>
+        <div class="reason">New Year resolution season — fitness tracking demand spikes Jan–Feb. Amazfit Cheetah, Zeblaze Stratos 4 trending in Nepal.</div>
+        <div class="tags">
+          <span class="tag tag-hot">HOT</span>
+          <span class="tag tag-gift">Gift</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-silver">5</span>
+        <span class="emoji">💡</span>
+        <h3>Ring Light / Selfie LED Light</h3>
+        <div class="price">NPR 500 – 2,000</div>
+        <div class="reason">Winter = shorter days = darker rooms. Content creators, students on video calls, selfie lovers all need this. TikTok makes this viral monthly.</div>
+        <div class="tags">
+          <span class="tag tag-hot">HOT</span>
+          <span class="tag tag-winter">Winter</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-silver">6</span>
+        <span class="emoji">🔌</span>
+        <h3>65W GaN Fast Charger</h3>
+        <div class="price">NPR 800 – 2,000</div>
+        <div class="reason">Multi-port, charges laptop + phone + tablet simultaneously. JOYROOM & Oraimo versions sell very well. Cold = more charging time needed.</div>
+        <div class="tags">
+          <span class="tag tag-budget">Budget</span>
+          <span class="tag tag-winter">Winter</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-silver">7</span>
+        <span class="emoji">📱</span>
+        <h3>Phone Cases (Samsung/Xiaomi latest models)</h3>
+        <div class="price">NPR 300 – 800</div>
+        <div class="reason">Highest volume, fastest moving product. Cold hands = more drops. New phone season = new case season. Stock for top models in Nepal.</div>
+        <div class="tags">
+          <span class="tag tag-hot">HOT</span>
+          <span class="tag tag-budget">Budget</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-silver">8</span>
+        <span class="emoji">🎵</span>
+        <h3>Neckband Bluetooth Earphones</h3>
+        <div class="price">NPR 600 – 2,000</div>
+        <div class="reason">More affordable than TWS. Perfect for winter — stays around neck when not in use. Oraimo and boAt dominate this segment in Nepal.</div>
+        <div class="tags">
+          <span class="tag tag-budget">Budget</span>
+          <span class="tag tag-winter">Winter</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-normal">9</span>
+        <span class="emoji">🖥️</span>
+        <h3>Laptop Stand + Cooling Pad</h3>
+        <div class="price">NPR 700 – 2,500</div>
+        <div class="reason">Work-from-home increases in winter. Students doing year-end projects. Laptop use spikes Dec–Jan. Ergonomic stands very popular.</div>
+        <div class="tags">
+          <span class="tag tag-budget">Budget</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-normal">10</span>
+        <span class="emoji">🖱️</span>
+        <h3>Wireless Mouse (Silent Click)</h3>
+        <div class="price">NPR 500 – 1,500</div>
+        <div class="reason">Work from home in winter = wireless mouse demand. Cold makes trackpads less responsive. Budget Rapoo/Havit brands move fast.</div>
+        <div class="tags">
+          <span class="tag tag-budget">Budget</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-normal">11</span>
+        <span class="emoji">🔆</span>
+        <h3>Portable Mini Projector</h3>
+        <div class="price">NPR 3,000 – 8,000</div>
+        <div class="reason">Long winter evenings = home cinema demand. Students and young families love this. High margin product, strong gifting appeal.</div>
+        <div class="tags">
+          <span class="tag tag-gift">Gift</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-normal">12</span>
+        <span class="emoji">📡</span>
+        <h3>USB Hub / Multi-Port Adapter</h3>
+        <div class="price">NPR 500 – 1,800</div>
+        <div class="reason">Laptops used more in winter. MacBook/Laptop USB-C hub demand very high. JOYROOM 7-in-1 hubs popular. Low price, high value perception.</div>
+        <div class="tags">
+          <span class="tag tag-budget">Budget</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-normal">13</span>
+        <span class="emoji">🛡️</span>
+        <h3>Tempered Glass Screen Protectors</h3>
+        <div class="price">NPR 150 – 500</div>
+        <div class="reason">Highest margin-per-unit of any product. Cold makes glass brittle. New phone season = new screen protector. Bundle with phone cases.</div>
+        <div class="tags">
+          <span class="tag tag-hot">HOT</span>
+          <span class="tag tag-budget">Budget</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-normal">14</span>
+        <span class="emoji">🎮</span>
+        <h3>Mobile Gaming Trigger Controller</h3>
+        <div class="price">NPR 400 – 1,200</div>
+        <div class="reason">Indoor gaming increases dramatically in winter. PUBG Mobile, Free Fire still massive in Nepal. Cheap, viral on TikTok — easy unboxing content.</div>
+        <div class="tags">
+          <span class="tag tag-hot">HOT</span>
+          <span class="tag tag-budget">Budget</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-normal">15</span>
+        <span class="emoji">📷</span>
+        <h3>Phone Tripod + Selfie Stick Combo</h3>
+        <div class="price">NPR 400 – 1,200</div>
+        <div class="reason">New Year parties, Tihar photos, group selfies. Peaks Dec–Feb every year. Bluetooth remote shutter included versions sell best.</div>
+        <div class="tags">
+          <span class="tag tag-gift">Gift</span>
+          <span class="tag tag-budget">Budget</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-normal">16</span>
+        <span class="emoji">🔊</span>
+        <h3>Portable Bluetooth Speaker</h3>
+        <div class="price">NPR 1,000 – 3,500</div>
+        <div class="reason">Indoor parties, New Year gatherings. Oraimo and Bavin waterproof speakers popular. Gift season Dec–Feb makes this a top seller.</div>
+        <div class="tags">
+          <span class="tag tag-gift">Gift</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-normal">17</span>
+        <span class="emoji">🧲</span>
+        <h3>Magnetic Wireless Charger (MagSafe style)</h3>
+        <div class="price">NPR 600 – 2,000</div>
+        <div class="reason">iPhone users growing in Nepal. MagSafe-compatible chargers and accessories are fast-growing. High perceived value vs actual cost.</div>
+        <div class="tags">
+          <span class="tag tag-hot">HOT</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-normal">18</span>
+        <span class="emoji">💻</span>
+        <h3>Laptop Bag / Sleeve (15-inch)</h3>
+        <div class="price">NPR 500 – 1,800</div>
+        <div class="reason">Students return for new semester in Jan–Feb. Laptop protection in cold/rain. Everest-branded or Nepal-pattern designs would go viral on TikTok.</div>
+        <div class="tags">
+          <span class="tag tag-budget">Budget</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-normal">19</span>
+        <span class="emoji">🗂️</span>
+        <h3>Cable Organiser + Management Kit</h3>
+        <div class="price">NPR 200 – 600</div>
+        <div class="reason">New Year = people organise their space. Cable clips, velcro ties, desk organiser kits. High margin, low cost, good bundle item. TikTok loves "clean desk" content.</div>
+        <div class="tags">
+          <span class="tag tag-budget">Budget</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="rank rank-normal">20</span>
+        <span class="emoji">🤳</span>
+        <h3>PopSocket + Phone Grip Bundle</h3>
+        <div class="price">NPR 150 – 400</div>
+        <div class="reason">Cold hands = slippery phones = more drops. Phone grips and popsockets peak in winter. Bundle with phone case for NPR 600–1,000 combo deal.</div>
+        <div class="tags">
+          <span class="tag tag-budget">Budget</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="insight-box success" style="margin-top:32px">
+      <div class="ib-icon">🎯</div>
+      <div class="ib-text"><strong>Launch Strategy:</strong> Start with <strong>products 1–8</strong> (highest demand, best margin). Bundle products 7+13+20 (case + screen protector + popsocket) as a "Phone Protection Kit" for NPR 800–1,000. Bundles increase order value and reduce competition on price. Create a TikTok video for each product — "Yo winter ma ye chahiyo" (You need this in winter).</div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>GadgetPasal</strong> · Competitor Intelligence Report · Prepared December 8, 2026 · Saroj GT & Ram Lopchan · Confidential
+</div>
+
+<a href="#" class="back-to-top">↑</a>
+
+</body>
+</html>
